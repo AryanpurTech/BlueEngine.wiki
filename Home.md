@@ -4,7 +4,7 @@ Here will live the documentation for the engine, including the examples, tips, t
 
 ## About
 
-Blue Engine is a general-purpose, easy-to-use, fast, and portable graphics engine written in rust. The engine have many popular back-end API support including Vulkan, DX12, OGL, Metal, e.t.c. to ensure cross-platform compatibility.
+Blue Engine is a general-purpose, easy-to-use, fast, extendable, secure, and portable graphics engine written in rust. The engine have many popular back-end API support including Vulkan, DX12, OGL, Metal, e.t.c. to ensure cross-platform compatibility.
 
 The early idea was to use this as the first layer for all future projects of Blue Mazar, but later was decided for it to be made for general use as well including games, GUIs, e.t.c.
 
