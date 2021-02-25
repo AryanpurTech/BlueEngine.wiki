@@ -1,0 +1,1 @@
+[Join our discord server for announcements, further help, community, and more](https://discord.gg/s7xsj9q)
