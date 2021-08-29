@@ -22,9 +22,13 @@ cargo run --example triangle
 
 Cargo will download dependencies, setup the engine, and run the example. After it's all done, a window will appear with the triangle in middle. If you can't see a triangle, make sure to keep your drivers up-to-date. If any errors were shown on console and you think might be source of the problem, feel free to [open a new issue](https://github.com/ElhamAryanpur/BlueEngine/issues) and I'll look into it.
 
-The [examples](https://github.com/ElhamAryanpur/BlueEngine/tree/master/examples) folder provides valuable examples of how the engine can be used. More examples will be added as the time goes. Although the API is unstable now, the examples 
+The [examples](https://github.com/ElhamAryanpur/BlueEngine/tree/master/examples) folder provides valuable examples of how the engine can be used. More examples will be added as the time goes. Although the API is unstable now, the examples keep up with the latest API changes.
 
-For starting from scratch, firstly let's create a new rust project:
+## Hello World
+
+### Setting up
+
+Firstly let's create a new rust project:
 
 ```bash
 cargo init --bin blue_graphics
@@ -37,40 +41,30 @@ After that's taken care of, open `cargo.toml` and add the crate under dependenci
 blue_engine = "*"
 ```
 
-Then run:
+This should now install Blue Engine and all it's dependencies. We should be ready to get started.
 
-```bash
-cargo build
-```
-
-This should now install Blue Engine and all it's dependencies. After it's done building without errors, we should be ready to get started.
-
-Note that, the development platform as the time of writing this guide have only Windows x64 and Linux-based OS x64 tested. Our GitHub CI also tests under those two primary development platforms. But fear not, the target and development platforms are not limited to these. Apple based system don't have first party support as of yet, but contributions are welcome.
-
-Also note that, for debug and testing, make sure to have at least around 15GiB to 20GiB of free space... the debug build can get very big quickly so be aware of that!
-
-If you encounter any errors that are related to our framework, feel free to open an [issue](https://github.com/BlueMazar/BlueEngine/issues) and we'll be right there to fix ASAP!
+### Engine initialization
 
 Alright, now that we're done with that, let's get the exciting work started! Firstly, we will create a new window so that later we can draw under it!
 
-Creating window traditionally for such purposes are very daunting task... But fortunately for us, the Blue Engine already took care of it! Firstly, open the `main.rs` file under `src` folder, and paste below in it:
+Firstly, open the `main.rs` file under `src` folder, and paste below in it:
 
 ```rust
-use blue_engine::{
-    definitions::{                 // 0
-        KeyboardKeys,              // 1
-        Vertex,                    // 2
-        WindowCallbackEvents,      // 3
-        WindowDescriptor,          // 4
-    },
-    window,                        // 5
-};
+use blue_engine::definitions::{Engine, WindowDescriptor}; // 0
 
 fn main(){
-  window::new(                             // 6
-    WindowDescriptor::default().unwrap(),  // 7
-    move |render, events| {}               // 8
-  );
+  let mut engine = Engine::new(WindowDescriptor {         // 1
+        width: 500.0,                                     // 2
+        height: 500.0,                                    // 3
+        title: "triangle",                                // 4
+        decorations: true,
+        resizable: false,
+    })
+    .expect("win");
+
+    engine
+        .update_loop(move |_, _, _, _| {})
+        .expect("Error during update loop");
 }
 ```
 
