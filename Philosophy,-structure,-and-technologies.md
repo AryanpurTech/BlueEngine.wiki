@@ -2,13 +2,13 @@
 
 The philosophy is always to bring as much ease of use and flexibility as possible. Anything done with the engine, the changes made, the features added, e.t.c. are all made to be as easy-to-use and as flexible as possible for everyone to have a peace of mind when using. Doing graphics shouldn't be hard even at such low level right?
 
-For most people, use cases differ. And because of that, the level of abstraction should differ to and the engine must be flexible enough to accommodate it. This is how Blue Engine can be as high or low level when using as your need. Just need objects to be displayed? Sure thing, they're just one line away! Want to have custom built structure for your own shape and bring your custom engines upon it with custom shaders, textures, and more? We got you covered too! There's something for everyone.
+For most people, use cases differ. And because of that, the level of abstraction should differ too; the engine must be flexible enough to accommodate that. This is how Blue Engine can be as high or low level when using as you need. Just need objects to be displayed? Sure thing, they're just one line away! Want to have custom built structure for your own shape and bring your custom engines upon it with custom shaders, textures, and more? We got you covered too! There's something for everyone!
 
 ## Structure
 
 The source code is structured to have a common place for every part of the engine. I took a bit of idea from structures of C/C++ projects for organizing the source code. And came up with a similar organizational structure.
 
-* all the `structs`, `types`, `enums`, e.t.c. are all under `definitions.rs` file. This file also specify if a part will be public for other crate use or not as well as global default data, such as default texture, default shader, and more.
+* all the `structs`, `types`, `enums`, e.t.c. are all under `header.rs` file. This file also specify if a part will be public for other crate use or not as well as global default data, such as default texture, default shader, and more.
 
 * Methods' code and implementation live under their designated file. The target classes will be taken from the definitions file.
 
